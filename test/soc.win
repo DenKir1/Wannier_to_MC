@@ -1,0 +1,48 @@
+! ==============================================================================
+! Wannier90 input file for Cu-based magnetic insulator (SOC + DFT+U)
+! Generated for magnetic exchange interaction (MFT) & Monte Carlo calculations
+! ==============================================================================
+num_wann  = ...        ! spin-orbitals (spinors = .true.)
+num_bands = ...        ! Must match the exact number of bands (nbnd) in nscf.in
+
+begin projections
+...
+end projections
+
+! Energy disentanglement and frozen windows (verify against PDOS around E_F = ... eV):
+dis_win_min  =  ...    ! Slightly below the bottom of the O 2p valence manifold
+dis_win_max  = ....    ! Above the Cu conduction bands (12-13 eV), below main La peaks
+dis_froz_min =  ...    ! Bottom of the valence O 2p / Cu 3d manifold
+dis_froz_max = ...    ! Encompasses the entire valence band and Cu conduction bands (12-13 eV)
+
+dis_num_iter    = 2000
+num_iter        = 1000
+guiding_centres = .true.
+
+! --- Spinor mode (mandatory for noncolin = .true. + lspinorb = .true.) ---
+spinors   = .true.
+
+! --- Output real-space Hamiltonian H(R) and Wannier function centers ---
+write_hr     = .true.
+write_xyz    = .true.
+!write_u_matrices = .true.
+
+! --- Unit cell lattice vectors in Bohr ---
+begin unit_cell_cart
+bohr
+  ...
+end unit_cell_cart
+
+! --- Atomic coordinates for all atoms in Bohr ---
+begin atoms_cart
+bohr
+...
+end atoms_cart
+
+! --- Uniform k-point mesh (must match nscf.in!) ---
+mp_grid = ...
+
+begin kpoints
+  ...
+end kpoints
+
